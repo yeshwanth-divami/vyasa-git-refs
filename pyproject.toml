@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vyasa-git-refs"
+version = "0.1.0"
+description = "Vyasa extension for immutable Git ref browsing"
+requires-python = ">=3.10"
+dependencies = ["vyasa"]
+
+[tool.setuptools.packages.find]
+include = ["vyasa_git_refs", "vyasa_git_refs.*"]

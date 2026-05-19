@@ -1,0 +1,64 @@
+.vyasa-git-ref-toggle {
+  opacity: 0;
+  pointer-events: none;
+  color: var(--vyasa-ink-soft) !important;
+  background: transparent !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.vyasa-git-ref-label {
+  color: var(--vyasa-ink-soft) !important;
+}
+
+.vyasa-git-ref-row:hover .vyasa-git-ref-toggle,
+.vyasa-git-ref-toggle:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vyasa-git-ref-toggle:hover,
+.vyasa-git-ref-toggle:focus-visible {
+  color: var(--vyasa-ink) !important;
+}
+
+.vyasa-tree-row:hover .vyasa-git-ref-toggle,
+.vyasa-tree-row.is-active .vyasa-git-ref-toggle,
+.vyasa-sidebar-body .vyasa-tree-row:hover .vyasa-git-ref-toggle,
+.vyasa-sidebar-body .vyasa-tree-row.is-active .vyasa-git-ref-toggle {
+  color: var(--vyasa-selection-fg) !important;
+}
+
+.vyasa-tree-row:hover .vyasa-git-ref-label,
+.vyasa-tree-row.is-active .vyasa-git-ref-label,
+.vyasa-sidebar-body .vyasa-tree-row:hover .vyasa-git-ref-label,
+.vyasa-sidebar-body .vyasa-tree-row.is-active .vyasa-git-ref-label {
+  color: var(--vyasa-selection-fg) !important;
+}
+
+.vyasa-branch-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--vyasa-paper, #f8fafc) 78%, black 22%);
+  backdrop-filter: blur(6px);
+}
+
+.vyasa-branch-loading-spinner {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 999px;
+  border: 0.9rem solid color-mix(in srgb, var(--vyasa-paper-low, #e2e8f0) 78%, transparent);
+  border-top-color: var(--vyasa-primary, #45655b);
+  border-right-color: var(--vyasa-primary, #45655b);
+  animation: vyasa-branch-spin 0.85s linear infinite;
+  box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--vyasa-primary, #45655b) 14%, transparent);
+}
+
+@keyframes vyasa-branch-spin {
+  to { transform: rotate(360deg); }
+}
